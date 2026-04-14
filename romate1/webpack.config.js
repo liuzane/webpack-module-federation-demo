@@ -31,10 +31,19 @@ module.exports = {
         './remoteModule': './src/exposes.js',
       },
       shared: {
-        lodash: { 
+        lodash: {
+          import: false,
           singleton: true,
-          requiredVersion: deps.lodash,
-        }
+          requiredVersion: '*',
+        },
+        react: {
+          // singleton: true,
+          requiredVersion: deps.react,
+        },
+        'react-dom': {
+          // singleton: true,
+          requiredVersion: deps['react-dom'],
+        },
       },
     }),
   ],

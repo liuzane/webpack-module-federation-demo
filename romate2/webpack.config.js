@@ -32,8 +32,17 @@ module.exports = {
       },
       shared: {
         lodash: { 
+          import: false,
           singleton: true,
-          requiredVersion: deps.lodash,
+          requiredVersion: '*',
+        },
+        react: {
+          singleton: true,
+          requiredVersion: deps.react,
+        },
+        'react-dom': {
+          singleton: true,
+          requiredVersion: deps['react-dom'],
         }
       },
     }),
