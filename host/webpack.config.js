@@ -39,9 +39,11 @@ module.exports = (env, argv) => {
         remotes: argv.mode === 'development' ? {
           remote1: 'remote1@http://localhost:1001/remoteEntry.js',
           remote2: 'remote2@http://localhost:1002/remoteEntry.js',
+          remote3: 'remote3@http://localhost:1003/remoteEntry.js',
         } : {
           remote1: 'remote1@https://liuzane.github.io/webpack-module-federation-demo/remote1/remoteEntry.js',
           remote2: 'remote2@https://liuzane.github.io/webpack-module-federation-demo/remote2/remoteEntry.js',
+          remote3: 'remote3@https://liuzane.github.io/webpack-module-federation-demo/remote3/remoteEntry.js',
         },
         shared: {
           lodash: { 

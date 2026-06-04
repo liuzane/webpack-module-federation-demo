@@ -34,6 +34,19 @@ function component() {
   }
   container.appendChild(loadBtn2);
 
+  // Load remote3 app
+  const loadBtn3 = document.createElement('button');
+  loadBtn3.style.display = 'block';
+  loadBtn3.style.marginTop = '10px';
+  loadBtn3.innerText = 'Load Remote3 App';
+  loadBtn3.onclick = () => {
+    import('remote3/remoteModule').then(({ bootstrap, hello }) => {
+      bootstrap();
+      console.log(hello());
+    });
+  }
+  container.appendChild(loadBtn3);
+
   return container;
 }
 

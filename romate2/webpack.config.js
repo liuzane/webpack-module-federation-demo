@@ -43,6 +43,10 @@ module.exports = {
         'react-dom': {
           singleton: true,
           requiredVersion: deps['react-dom'],
+        },
+        'react-dom/client': {
+          singleton: true,
+          requiredVersion: deps['react-dom'],
         }
       },
     }),
