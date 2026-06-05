@@ -14,13 +14,19 @@ module.exports = {
   entry: './src/bootstrap.js',
 
   output: {
-    filename: 'bootstrap.js',
+    filename: '[name].js',
     path: outputDir,
   },
 
   devServer: {
     port: 1003,
     static: outputDir,
+  },
+
+  optimization: {
+    // Named chunk ids
+    // https://webpack.js.org/configuration/optimization/#optimizationchunkids
+    chunkIds: 'named',
   },
 
   plugins: [
@@ -39,14 +45,17 @@ module.exports = {
         react: {
           singleton: true,
           requiredVersion: deps.react,
+          shareScope: 'react19',
         },
         'react-dom': {
           singleton: true,
           requiredVersion: deps['react-dom'],
+          shareScope: 'react19',
         },
         'react-dom/client': {
           singleton: true,
           requiredVersion: deps['react-dom'],
+          shareScope: 'react19',
         }
       },
     }),

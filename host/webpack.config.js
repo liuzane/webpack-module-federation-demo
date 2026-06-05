@@ -29,6 +29,12 @@ module.exports = (env, argv) => {
       static: outputDir,
     },
 
+    optimization: {
+      // Named chunk ids
+      // https://webpack.js.org/configuration/optimization/#optimizationchunkids
+      chunkIds: 'named',
+    },
+
     plugins: [
       new HtmlWebpackPlugin({
         template: './index.html',
@@ -41,9 +47,12 @@ module.exports = (env, argv) => {
           remote2: 'remote2@http://localhost:1002/remoteEntry.js',
           remote3: 'remote3@http://localhost:1003/remoteEntry.js',
         } : {
-          remote1: 'remote1@https://liuzane.github.io/webpack-module-federation-demo/remote1/remoteEntry.js',
-          remote2: 'remote2@https://liuzane.github.io/webpack-module-federation-demo/remote2/remoteEntry.js',
-          remote3: 'remote3@https://liuzane.github.io/webpack-module-federation-demo/remote3/remoteEntry.js',
+          // remote1: 'remote1@https://liuzane.github.io/webpack-module-federation-demo/remote1/remoteEntry.js',
+          // remote2: 'remote2@https://liuzane.github.io/webpack-module-federation-demo/remote2/remoteEntry.js',
+          // remote3: 'remote3@https://liuzane.github.io/webpack-module-federation-demo/remote3/remoteEntry.js',
+          remote1: 'remote1@http://www.test.com/remote1/remoteEntry.js',
+          remote2: 'remote2@http://www.test.com/remote2/remoteEntry.js',
+          remote3: 'remote3@http://www.test.com/remote3/remoteEntry.js',
         },
         shared: {
           lodash: { 
